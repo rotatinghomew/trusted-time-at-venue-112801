@@ -1,0 +1,322 @@
+[
+  {
+    "kind": "policy",
+    "origin": "venue",
+    "ref": "clock-policy",
+    "data": {
+      "zone": "field",
+      "max_us": 36000,
+      "independent": 2,
+      "fresh": 55
+    }
+  },
+  {
+    "kind": "policy",
+    "origin": "venue",
+    "ref": "clock-policy-2",
+    "data": {
+      "zone": "booth",
+      "max_us": 60000,
+      "independent": 1,
+      "fresh": 90
+    }
+  },
+  {
+    "kind": "server",
+    "origin": "timesvc",
+    "ref": "server-a",
+    "data": {
+      "server": "time-a",
+      "cert": "ta1",
+      "upstreams": [
+        "reference-1"
+      ]
+    }
+  },
+  {
+    "kind": "server",
+    "origin": "timesvc",
+    "ref": "server-b",
+    "data": {
+      "server": "time-b",
+      "cert": "tb1",
+      "upstreams": [
+        "reference-1"
+      ]
+    }
+  },
+  {
+    "kind": "server",
+    "origin": "timesvc",
+    "ref": "server-c",
+    "data": {
+      "server": "time-c",
+      "cert": "tc1",
+      "upstreams": [
+        "reference-2"
+      ]
+    }
+  },
+  {
+    "kind": "reach",
+    "origin": "network",
+    "ref": "link-a",
+    "data": {
+      "zone": "field",
+      "server": "time-a",
+      "interval": [
+        0,
+        400
+      ],
+      "available": true
+    }
+  },
+  {
+    "kind": "reach",
+    "origin": "network",
+    "ref": "link-b",
+    "data": {
+      "zone": "field",
+      "server": "time-b",
+      "interval": [
+        0,
+        400
+      ],
+      "available": true
+    }
+  },
+  {
+    "kind": "reach",
+    "origin": "network",
+    "ref": "link-c",
+    "data": {
+      "zone": "field",
+      "server": "time-c",
+      "interval": [
+        0,
+        175
+      ],
+      "available": true
+    }
+  },
+  {
+    "kind": "reach",
+    "origin": "network",
+    "ref": "link-d",
+    "data": {
+      "zone": "booth",
+      "server": "time-c",
+      "interval": [
+        0,
+        400
+      ],
+      "available": true
+    }
+  },
+  {
+    "kind": "nts_ke",
+    "origin": "device",
+    "ref": "ka",
+    "data": {
+      "server": "time-a",
+      "device": "timer-a",
+      "session": "s-a",
+      "cert": "ta1",
+      "valid": [
+        40,
+        260
+      ],
+      "result": "ok"
+    }
+  },
+  {
+    "kind": "nts_ke",
+    "origin": "device",
+    "ref": "kb",
+    "data": {
+      "server": "time-b",
+      "device": "timer-a",
+      "session": "s-b",
+      "cert": "tb1",
+      "valid": [
+        48,
+        260
+      ],
+      "result": "ok"
+    }
+  },
+  {
+    "kind": "nts_ke",
+    "origin": "device",
+    "ref": "kc",
+    "data": {
+      "server": "time-c",
+      "device": "timer-a",
+      "session": "s-c",
+      "cert": "tc1",
+      "valid": [
+        60,
+        260
+      ],
+      "result": "ok"
+    }
+  },
+  {
+    "kind": "sample",
+    "origin": "device",
+    "ref": "ta",
+    "data": {
+      "device": "timer-a",
+      "zone": "field",
+      "session": "s-a",
+      "time": 121,
+      "offset_us": 5000,
+      "bound_us": 9000
+    }
+  },
+  {
+    "kind": "sample",
+    "origin": "device",
+    "ref": "tb",
+    "data": {
+      "device": "timer-a",
+      "zone": "field",
+      "session": "s-b",
+      "time": 125,
+      "offset_us": 7000,
+      "bound_us": 8000
+    }
+  },
+  {
+    "kind": "sample",
+    "origin": "device",
+    "ref": "tc",
+    "data": {
+      "device": "timer-a",
+      "zone": "field",
+      "session": "s-c",
+      "time": 127,
+      "offset_us": 6100,
+      "bound_us": 12000
+    }
+  },
+  {
+    "kind": "nts_ke",
+    "origin": "device",
+    "ref": "kd",
+    "data": {
+      "server": "time-c",
+      "device": "timer-b",
+      "session": "s-d",
+      "cert": "tc1",
+      "valid": [
+        63,
+        260
+      ],
+      "result": "ok"
+    }
+  },
+  {
+    "kind": "sample",
+    "origin": "device",
+    "ref": "td",
+    "data": {
+      "device": "timer-b",
+      "zone": "booth",
+      "session": "s-d",
+      "time": 135,
+      "offset_us": -8500,
+      "bound_us": 8000
+    }
+  },
+  {
+    "kind": "holdover",
+    "origin": "timesvc",
+    "ref": "local-clock",
+    "data": {
+      "device": "timer-a",
+      "starts": 151,
+      "expires": 188,
+      "initial_us": 15000,
+      "drift_us_per_s": 900,
+      "based_on": [
+        "ta",
+        "tc"
+      ]
+    }
+  },
+  {
+    "kind": "score",
+    "origin": "intake",
+    "ref": "first-score",
+    "data": {
+      "device": "timer-a",
+      "zone": "field",
+      "claim_us": 153025000,
+      "observed": [
+        153,
+        154
+      ],
+      "received_s": 154
+    }
+  },
+  {
+    "kind": "score",
+    "origin": "intake",
+    "ref": "other-score",
+    "data": {
+      "device": "timer-a",
+      "zone": "field",
+      "claim_us": 153029000,
+      "observed": [
+        153,
+        154
+      ],
+      "received_s": 157
+    }
+  },
+  {
+    "kind": "invalidate",
+    "origin": "timesvc",
+    "ref": "revoke-1",
+    "data": {
+      "server": "time-a",
+      "cert": "ta1",
+      "bad_interval": [
+        120,
+        150
+      ],
+      "since": 159,
+      "stop_new": true
+    }
+  },
+  {
+    "kind": "score",
+    "origin": "intake",
+    "ref": "late-score",
+    "data": {
+      "device": "timer-a",
+      "zone": "field",
+      "claim_us": 170003000,
+      "observed": [
+        169,
+        171
+      ],
+      "received_s": 194
+    }
+  },
+  {
+    "kind": "reach",
+    "origin": "network",
+    "ref": "link-e",
+    "data": {
+      "zone": "field",
+      "server": "time-c",
+      "interval": [
+        196,
+        400
+      ],
+      "available": true
+    }
+  }
+]

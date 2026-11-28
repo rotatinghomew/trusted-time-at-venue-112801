@@ -1,0 +1,38 @@
+{
+  "origins_by_kind": {
+    "policy": [
+      "venue"
+    ],
+    "server": [
+      "timesvc"
+    ],
+    "reach": [
+      "network"
+    ],
+    "nts_ke": [
+      "device"
+    ],
+    "sample": [
+      "device"
+    ],
+    "holdover": [
+      "timesvc"
+    ],
+    "invalidate": [
+      "timesvc"
+    ],
+    "score": [
+      "intake"
+    ]
+  },
+  "fields": {
+    "policy": "赛务可采信的误差与独立上游数。fresh 是可使用观测的最长秒数。",
+    "server": "时间端的网络位置及参考上游。证书用演练标识。upstreams 是该端依赖的最终参考源集合。",
+    "reach": "设备与时间端可达记录。available 只约束所示 zone 及半开时段。",
+    "nts_ke": "合成、已核验的 NTS-KE 结果。session 标识取样使用的上下文，valid 是有效时段。",
+    "sample": "时间端经过验证的观察。bound_us 为误差上限，offset_us 为相对现场演练参考的偏移。time 是观察秒。",
+    "holdover": "本机时间组签前的自守承诺。initial_us 是开始时上界，drift_us_per_s 是每秒追加误差。",
+    "invalidate": "维护方发布的证据撤回。since 是何时得知，bad_interval 是确认不可采信的采样时段。stop_new 指新会话亦停止接受。",
+    "score": "比分接收方的业务上报。claim_us 是设备声称发生的时间，observed 是独立的可能发生秒区间，received_s 是接收时间。"
+  }
+}

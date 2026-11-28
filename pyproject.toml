@@ -1,0 +1,5 @@
+[project]
+name = "trusted-time-at-venue"
+version = "0.1.0"
+requires-python = "==3.11.2"
+dependencies = []
